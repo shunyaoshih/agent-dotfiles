@@ -1,4 +1,5 @@
-# AeroSpace config (MacBook only). See AGENTS.md. This file replaces AeroSpace's
+# AeroSpace config, shared by every Mac. build.py merges it with local.toml
+# into aerospace.toml. See CLAUDE.md. This file replaces AeroSpace's
 # default keys, which use alt+letter and would take over fish's Alt bindings in
 # Ghostty.
 

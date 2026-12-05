@@ -53,3 +53,10 @@ if [ $# -gt 0 ]; then
 		link "$f" "$repo/${f#"$local_dir"/}"
 	done
 fi
+
+# AeroSpace has no include, so its config is generated from base.toml and the
+# local.toml linked above.
+if [ "$(uname)" = Darwin ]; then
+	"$repo/aerospace/build.py"
+	echo "built $repo/aerospace/aerospace.toml"
+fi

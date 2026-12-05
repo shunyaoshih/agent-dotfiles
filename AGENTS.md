@@ -52,7 +52,8 @@ about anything missing or too old. Don't install system packages without asking.
 | Claude Code | any | ✓ | check | the `c` alias, `claude/skills/` |
 | Claude Usage Tracker | any | 3.3.0 | not used | Claude usage limits in the menu bar; comes from the developer's own Homebrew tap |
 | Xcode | any | 27.2 | not used | iOS development; installed from the App Store by `mas` |
-| zstd, python@3.11, picotool | any | ✓ | not used | keyboard firmware: Arm's compiler, the `qmk` CLI's venv, flashing |
+| python@3.11 | 3.11 (`tomllib`) | ✓ | not used | `aerospace/build.py`; the keyboard firmware's `qmk` CLI venv |
+| zstd, picotool | any | ✓ | not used | keyboard firmware: Arm's compiler, flashing |
 
 On macOS, `brew bundle --file Brewfile` installs all of these; keep the
 Brewfile in sync with this table. Then run `./install.sh LOCAL_DIR` (see below)
@@ -129,13 +130,13 @@ tracked templates.
 | tmux   | `tmux/local.conf` | `source-file -q` at the end of `tmux.conf`             |
 | fish   | `fish/local.fish` | `source`d at the end of `config.fish` if present       |
 | Ghostty | `ghostty/local.ghostty` | `config-file = ?local.ghostty` (optional include) |
+| AeroSpace | `aerospace/local.toml` | merged into the generated `aerospace.toml` by `build.py` |
 
 Exception: git is only used on the MacBook, so `git/config` is fully tracked
 and there is no `local.*` file. The untracked `~/.gitconfig` is read after it
 and holds only what tools write (`git config --global`, `gh auth setup-git`).
 `install.sh` creates it, because git otherwise sends those writes to the tracked
-file. Put shared settings in `git/config`, never in `~/.gitconfig`. AeroSpace has
-no `local.*` file either: it's MacBook only, and its config has no include.
+file. Put shared settings in `git/config`, never in `~/.gitconfig`.
 
 When adding a tool, give it a `local.*` hook that is skipped silently when the
 file is absent, and add a row above.
@@ -191,15 +192,22 @@ file is absent, and add a row above.
   is a verbatim upstream extra. Validate with
   `/Applications/Ghostty.app/Contents/MacOS/ghostty +validate-config`; check the
   effective config with `+show-config`.
-- `aerospace/aerospace.toml`: AeroSpace config (MacBook only), linked as
-  `~/.config/aerospace`. Each main app gets a workspace, Messenger shares
+- `aerospace/base.toml`: AeroSpace config (macOS only), shared by every Mac.
+  AeroSpace has no include, so `build.py` merges it with `local.toml` into the
+  gitignored `aerospace.toml` that AeroSpace reads (the directory is linked as
+  `~/.config/aerospace`) and reloads AeroSpace; `install.sh` runs it. Edit
+  `base.toml` or `local.toml`, never `aerospace.toml`, then run `build.py`.
+  `local.toml`'s keys replace the same keys in `base.toml`, so a Mac can put a
+  different app on a workspace or add one, and its `[[on-window-detected]]`
+  rules go first, because AeroSpace stops at the first matching rule.
+  Each main app gets a workspace, Messenger shares
   Discord's, and LINE and Telegram
   share one, reached with `ctrl+alt+letter`, because AeroSpace's default
   `alt+letter` keys would take over fish's Alt bindings in Ghostty. Other apps
   float, through a catch-all rule that needs an explicit `if = 'true'`.
   `resize-fraction.sh` sizes the focused window to a fraction of the screen's
   width, because `resize` takes only pixels. Apply
-  changes with `aerospace reload-config`. Test a binding without pressing keys
+  changes with `aerospace/build.py`. Test a binding without pressing keys
   using `aerospace trigger-binding --mode main KEYS`.
 - `claude/CLAUDE.md`: the user's global Claude Code instructions, linked as
   `~/.claude/CLAUDE.md`.

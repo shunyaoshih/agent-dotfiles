@@ -9,3 +9,6 @@ fish/fish_variables
 __pycache__/
 
 .DS_Store
+
+# Generated from aerospace/base.toml and local.toml by build.py.
+aerospace/aerospace.toml

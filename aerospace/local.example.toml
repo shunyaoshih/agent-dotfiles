@@ -1,0 +1,18 @@
+# This machine's additions to base.toml; build.py merges them into
+# aerospace.toml. Keys here replace the same keys in base.toml, and these window
+# rules run before base.toml's.
+
+[mode.main.binding]
+# Put a different app on an existing workspace.
+ctrl-alt-b = ['workspace B', 'exec-and-forget open -a Safari']
+# Add a workspace for a new app, and its shift binding.
+ctrl-alt-s = ['workspace S', 'exec-and-forget open -a Slack']
+ctrl-alt-shift-s = 'move-node-to-workspace S --focus-follows-window'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.Safari'
+run = 'move-node-to-workspace B'
+
+[[on-window-detected]]
+if.app-id = 'com.tinyspeck.slackmacgap'
+run = 'move-node-to-workspace S'
