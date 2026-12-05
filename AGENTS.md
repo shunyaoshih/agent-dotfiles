@@ -52,8 +52,8 @@ about anything missing or too old. Don't install system packages without asking.
 | Claude Code | any | ✓ | check | the `c` alias, `claude/skills/` |
 | Claude Usage Tracker | any | 3.3.0 | not used | Claude usage limits in the menu bar; comes from the developer's own Homebrew tap |
 | Xcode | any | 27.2 | not used | iOS development; installed from the App Store by `mas` |
-| python@3.11 | 3.11 (`tomllib`) | ✓ | not used | `aerospace/build.py`; the keyboard firmware's `qmk` CLI venv |
-| zstd, picotool | any | ✓ | not used | keyboard firmware: Arm's compiler, flashing |
+| python3 | 3.9 | ✓ | not used | `aerospace/build.py`; macOS's own `/usr/bin/python3` is enough |
+| zstd, python@3.11, picotool | any | ✓ | not used | keyboard firmware: Arm's compiler, the `qmk` CLI's venv, flashing |
 
 On macOS, `brew bundle --file Brewfile` installs all of these; keep the
 Brewfile in sync with this table. Then run `./install.sh LOCAL_DIR` (see below)
@@ -207,7 +207,9 @@ file is absent, and add a row above.
   `base.toml` or `local.toml`, never `aerospace.toml`, then run `build.py`.
   `local.toml`'s keys replace the same keys in `base.toml`, so a Mac can put a
   different app on a workspace or add one, and its `[[on-window-detected]]`
-  rules go first, because AeroSpace stops at the first matching rule.
+  rules go first, because AeroSpace stops at the first matching rule. It merges
+  lines, not parsed TOML (`tomllib` needs Python 3.11, and some Macs have 3.9),
+  so keep each key and its value on one line in both files.
   Each main app gets a workspace, Messenger shares
   Discord's, and LINE and Telegram
   share one, reached with `ctrl+alt+letter`, because AeroSpace's default
