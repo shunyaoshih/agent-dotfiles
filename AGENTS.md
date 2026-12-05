@@ -73,6 +73,14 @@ put `claude` on PATH. Besides the README's install commands:
 - Ask the user to open AeroSpace and allow Accessibility access, without which it
   can't manage windows. Then check its config with `aerospace reload-config
   --dry-run --no-gui`, which only works while it's running.
+- On a Mac other than the personal MacBook (e.g. a work laptop), ask the user
+  which apps go on which AeroSpace workspaces there: the same letter with a
+  different app, or a new letter. Write `LOCAL_DIR/aerospace/local.toml`
+  starting from `aerospace/local.example.toml`, keeping work-specific apps out
+  of this repo. Find app IDs with `aerospace list-apps` (or `osascript -e 'id of
+  app "NAME"'`). Rerun `./install.sh LOCAL_DIR` to link it and build, then check
+  with the dry run above and `aerospace trigger-binding --mode main KEYS`. Also
+  ask before `brew bundle` installs personal apps there (Steam, Discord, LINE).
 - Ask the user to open 1Password and sign in. For filling logins outside the
   browser, have them turn on Universal Autofill (Settings → Autofill) and allow
   the Accessibility access it asks for.
