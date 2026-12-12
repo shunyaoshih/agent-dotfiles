@@ -25,6 +25,7 @@ cask "google-chrome"
 cask "google-drive" # Drive as a Finder folder
 cask "nikitabobko/tap/aerospace"
 cask "notion"
+cask "spotify"
 cask "steam"
 cask "telegram"
 
